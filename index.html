@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Family quiz night</title>
-<meta name="claude:search" content="A party trivia game for one shared screen, like a home-made Kahoot. A host reads each question, everyone holds up fingers for their answer, and the host taps in what each person picked. It keeps score, picks on whoever is in last place, and ends with a podium. Bright pink look with cut-paper banners.">
+<meta name="claude:search" content="A party trivia game for one shared screen, like a home-made Kahoot. Each question says whether to pick one, pick up to two, type, vote or put things in order, and people answer on their phones or the host taps answers in. It keeps score, picks on whoever is in last place, and ends with a podium. Bright pink look with cut-paper banners.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -64,15 +64,41 @@ main{max-width:1240px;margin:auto;padding:14px max(16px,3vw) 40px}
 .slide .big{font-size:clamp(34px,5vw,64px);color:var(--gold)}
 .slide img{max-height:34vh;max-width:100%;border-radius:16px;margin-bottom:16px}
 .slide .row{justify-content:center}
-#join{margin-top:20px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
-#join svg{width:150px;height:150px;display:block}
+#join{margin:0 0 16px;display:grid;grid-template-columns:clamp(130px,15vw,210px) minmax(0,1fr);gap:18px;align-items:center}
+#join svg{width:100%;height:auto;display:block}
 #join b{overflow-wrap:anywhere}
 .phone{max-width:520px;margin:auto}.phone h2{font-size:30px;margin:14px 0}.phone .opts{grid-template-columns:minmax(0,1fr)}.phone .opts.scale{grid-template-columns:repeat(4,minmax(0,1fr))}
 .phone .opt[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 4px var(--gold)}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:19px}.phead .clock{display:grid;place-items:center;min-height:52px}
+.late .opt,.late form{opacity:.35}.picked .opt:not([aria-pressed=true]){opacity:.5}
+.result{border-radius:22px;padding:26px 20px;margin-top:16px;background:var(--deep);text-align:center}.result.yes{background:var(--teal)}
+.result h2{font-size:44px;margin:0 0 10px}.result p{font-size:20px;margin-top:8px}.result .big{font-size:34px;color:var(--gold)}
+.kindtag{display:inline-block;width:fit-content;background:#fff;color:var(--ink);font:400 clamp(20px,2.3vw,30px)/1.15 "Lilita One",Impact,sans-serif;border-radius:99px;padding:8px 20px;margin:0}
+.kindtag.hey{background:var(--gold)}
+.ready .kindtag{font-size:clamp(28px,4.4vw,56px);padding:12px 32px;margin-bottom:22px}.ready h2{font-size:clamp(30px,5vw,66px)}
+.fill{height:14px;max-width:560px;margin:10px auto 24px;background:var(--deep);border-radius:9px;overflow:hidden}.fill i{display:block;height:100%;background:var(--gold);animation:fill 4.5s linear both}
+@keyframes fill{from{width:0}to{width:100%}}
+.q{gap:12px}.q .kind{margin:0}
+.opt small{display:block;font-size:17px;font-weight:600;margin-top:4px}.opt:disabled{opacity:.4}
+.how{font-size:18px;margin:0 0 14px;color:#ffe3a0}.phone .kindtag{margin-top:16px;font-size:24px}.phone h2{overflow-wrap:anywhere}
+.phone .ready{text-align:center;padding-top:6vh}.phone .ready .kindtag{font-size:32px}
+.two{margin-top:12px}.two .go{flex:1}
+.remote{margin-top:26px;background:var(--deep);border-radius:18px;padding:14px 16px}.remote p{margin-bottom:8px}.remote button{flex:1;background:#fff;color:var(--ink);min-height:54px}
+#code{display:none;margin:0 0 14px}#code input{flex:1 1 180px;width:auto;border:2px solid #d9a9bb}.set{margin:0 0 20px}
+@media(max-width:760px){#code{display:flex}}
+.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,20px);align-items:end;max-width:860px;margin:3vh auto 0;min-height:clamp(300px,52vh,460px)}
+.pod div{display:grid;justify-items:center;gap:6px;font-size:clamp(20px,3vw,38px);line-height:1.1;overflow-wrap:anywhere}
+.pod h3{font-size:clamp(22px,3.6vw,46px)}
+.pod small{font-size:18px}
+.pod i{font:400 clamp(44px,7vw,84px)/1 "Lilita One",Impact,sans-serif;width:100%;border-radius:16px 16px 0 0;background:var(--deep);display:grid;place-items:center;color:#fff}
+.pod .p1 i{height:clamp(150px,27vh,240px)}.pod .p2 i{height:clamp(110px,20vh,176px)}.pod .p3 i{height:clamp(78px,13vh,118px)}
+.pod .up i{background:var(--teal)}.pod .p1.up i{background:var(--gold);color:var(--ink)}
+.pod .new{animation:rise .6s cubic-bezier(.2,1.3,.4,1)}
+@keyframes rise{from{transform:translateY(70px);opacity:0}}
 .bit{position:fixed;top:-20px;width:12px;height:18px;animation:fall 4s linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(900deg)}}
 @media(max-width:760px){.start,.q.pic{grid-template-columns:minmax(0,1fr)}.opt{min-height:62px}}
-@media(prefers-reduced-motion:reduce){.bit{display:none}}
+@media(prefers-reduced-motion:reduce){.bit{display:none}.pod .new{animation:none}.fill i{animation:none;width:100%}}
 </style></head><body>
 <svg id="flags" viewBox="0 0 1200 110" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
 <main id="app"></main>
@@ -2384,182 +2410,330 @@ var qrcode = function() {
 }));
 </script>
 <script>
-// t: quiz (a = right answers, counted from 0), vote, open, scale, slide, trick, dare. s = seconds. who = answers are people.
-const PHOTOS=false;
+// t: quiz (a = right answers, counted from 0; two in a = pick up to 2), order (a = the right order), type (ok = accepted spellings, first one is shown),
+//    vote and open (most popular answer scores), best (everyone types, then votes), scale, slide, trick, dare. s = seconds. who = answers are people.
 const Q=[
 {t:'quiz',who:1,s:30,q:"Who is most likely to be late to a family event?",o:["Ellie and Carlos","Ash","Gael","Eddy","Mom","Dad"],a:[0]},
-{t:'open',s:30,q:"Name a reason siblings fight.",img:2},
-{t:'quiz',who:1,s:30,q:"Who would survive the longest on a deserted island?",o:["Dad","Ellie","Ash","Eddy","Carlos","Gael","Mom"],a:[0,2],img:3},
-{t:'quiz',who:1,s:30,q:"Who is the biggest mama's boy or girl?",o:["Ash","Ellie","Carlos","Dad","Eddy","Gael","Mom"],a:[0],img:4},
-{t:'quiz',s:20,q:"Ellie failed her driver's license test.",o:["True","False"],a:[0],img:5},
-{t:'quiz',who:1,s:30,q:"Who takes the longest to get ready?",o:["Gael","Ash","Ellie and Carlos","Eddy","Dad","Mom"],a:[0,1],img:6},
-{t:'open',s:45,q:"Who has the worst habit? Name the person and the habit.",img:7},
-{t:'quiz',s:30,q:"Which movie has the family watched at least 20 times?",o:["Transformers","Shrek","Frozen","Avengers"],a:[0],img:8},
-{t:'trick',q:"Trick play!",d:"You have the least points. Wear socks on your hands for the next round.",img:9},
-{t:'quiz',s:30,q:"Where was Carlos born?",o:["Grand Junction","Chihuahua","Guanajuato","Denver","Glenwood","Jalisco"],a:[2],img:10},
-{t:'quiz',s:30,q:"What did Dad want to be when he was younger?",o:["El Jefe","Piloto","Engineer","Doctor","Mecánico","Maestro"],a:[1],img:11},
-{t:'dare',q:"Spill it!",d:"You're in the lead. What is one secret you've never told your parents? Tell it for bonus points, or refuse and lose some.",img:12},
+{t:'open',s:30,q:"Name a reason siblings fight."},
+{t:'quiz',who:1,s:30,q:"Who would survive the longest on a deserted island?",o:["Dad","Ellie","Ash","Eddy","Carlos","Gael","Mom"],a:[0,2]},
+{t:'quiz',who:1,s:30,q:"Who is the biggest mama's boy or girl?",o:["Ash","Ellie","Carlos","Dad","Eddy","Gael","Mom"],a:[0]},
+{t:'quiz',s:20,q:"Ellie failed her driver's license test.",o:["True","False"],a:[0]},
+{t:'quiz',who:1,s:30,q:"Who takes the longest to get ready?",o:["Gael","Ash","Ellie and Carlos","Eddy","Dad","Mom"],a:[0,1]},
+{t:'best',s:45,q:"Who has the worst habit? Name the person and the habit."},
+{t:'order',s:60,q:"Which movies has the family watched the most? Put them in order.",how:"Most watched first.",o:["Frozen","Avengers","Transformers","Shrek"],a:[2,3,0,1]},
+{t:'trick',q:"Trick play!",d:"You have the least points. Wear socks on your hands for the next round."},
+{t:'quiz',s:30,q:"Where was Carlos born?",o:["Grand Junction","Chihuahua","Guanajuato","Denver","Glenwood","Jalisco"],a:[2]},
+{t:'quiz',s:30,q:"What did Dad want to be when he was younger?",o:["El Jefe","Piloto","Engineer","Doctor","Mecánico","Maestro"],a:[1]},
+{t:'dare',q:"Spill it!",d:"You're in the lead. What is one secret you've never told your parents? Tell it for bonus points, or refuse and lose some."},
 {t:'quiz',who:1,s:30,q:"Who would survive the shortest amount of time without their phone?",o:["Dad","Gael","Ash","Eddy","Ellie","Mom","Carlos"],a:[0]},
-{t:'scale',s:30,q:"How likely are you to recommend Carlos for construction services?",o:["0","1","2","3","4","5","6","7","8","9","10"],img:14},
-{t:'quiz',s:30,q:"Name Eddy's job title.",o:["Computer scientist","Computer programmer","Informational tech","Data analyst"],a:[2],img:15},
-{t:'quiz',who:1,s:30,q:"Who is the worst driver?",o:["Dad","Mom","Ellie","Ash","Carlos","Gael","Eddy"],a:[5],img:16},
-{t:'vote',who:1,s:30,q:"Who's most likely to get lost?",o:["Eddy","Ellie and Carlos","Ash","Gael","Mom","Dad"],img:17},
-{t:'quiz',s:30,q:"What's the pizza topping people argue about most?",o:["Mushrooms","Olives","Pineapple","Anchovies","Jalapeños","Onions"],a:[2],img:18},
-{t:'vote',s:20,q:"What would you most likely find in Dad's truck?",o:["Sheet rock","Puro mugrero","La escalera","Herramientas"],img:19},
+{t:'scale',s:30,q:"How likely are you to recommend Carlos for construction services?",o:["0","1","2","3","4","5","6","7","8","9","10"]},
+{t:'quiz',s:30,q:"Name Eddy's job title.",o:["Computer scientist","Computer programmer","Informational tech","Data analyst"],a:[2]},
+{t:'quiz',who:1,s:30,q:"Who is the worst driver?",o:["Dad","Mom","Ellie","Ash","Carlos","Gael","Eddy"],a:[5]},
+{t:'vote',who:1,s:30,q:"Who's most likely to get lost?",o:["Eddy","Ellie and Carlos","Ash","Gael","Mom","Dad"]},
+{t:'type',s:30,q:"What's the pizza topping people argue about most?",ok:["Pineapple","pina"]},
+{t:'vote',s:20,q:"What would you most likely find in Dad's truck?",o:["Sheet rock","Puro mugrero","La escalera","Herramientas"]},
 {t:'quiz',s:20,q:"What was the original name of Google?",o:["PageRanket","WebCrawler","BackRub","SearchyMcSearchFace"],a:[2]},
-{t:'quiz',s:20,q:"Which of these are not actually berries?",o:["Blueberries","Strawberries","Cranberries","Gooseberries","Grapes","Tomatoes"],a:[1],img:21},
-{t:'quiz',s:20,q:"Only one of these is truly a berry. Which one?",o:["Raspberries","Cherries","Blackberries","Bananas","Mulberries","Peaches"],a:[3],img:22,fact:"To a botanist, bananas are berries. Raspberries and blackberries are clusters of tiny fruits."},
-{t:'quiz',s:20,q:"What has 13 hearts but no other organs?",o:["An octopus","A box of chocolates","A Valentine's card","A deck of cards","A telenovela","An artichoke farm"],a:[3],img:23},
-{t:'quiz',s:15,q:"What is the official national animal of Scotland?",o:["Rabbit","Highland cow","Unicorn","Stallion"],a:[2],img:24},
-{t:'quiz',s:20,q:"¿Qué significa realmente la palabra \"ahorita\" en México?",o:["Que ya llegaste al lugar donde quedaste","Que tienes que salir corriendo en ese exacto milisegundo","Sales después de lo que estás haciendo","En 5 segundos, en 3 horas, mañana o nunca"],a:[3],img:25},
-{t:'quiz',s:20,q:"Where does the name Meraz originate from?",o:["Italy","France","Spain","Mexico"],a:[2],img:26},
+{t:'quiz',s:20,q:"Which of these are not actually berries?",o:["Blueberries","Strawberries","Cranberries","Gooseberries","Grapes","Tomatoes"],a:[1]},
+{t:'quiz',s:20,q:"Only one of these is truly a berry. Which one?",o:["Raspberries","Cherries","Blackberries","Bananas","Mulberries","Peaches"],a:[3],fact:"To a botanist, bananas are berries. Raspberries and blackberries are clusters of tiny fruits."},
+{t:'type',s:30,q:"What has 13 hearts but no other organs?",ok:["A deck of cards","pack of cards","playing cards","cards","deck","baraja"]},
+{t:'quiz',s:10,q:"What is the official national animal of Scotland?",o:["Rabbit","Highland cow","Unicorn","Stallion"],a:[2]},
+{t:'quiz',s:15,q:"¿Qué significa realmente la palabra \"ahorita\" en México?",o:["Que ya llegaste al lugar donde quedaste","Que tienes que salir corriendo en ese exacto milisegundo","Sales después de lo que estás haciendo","En 5 segundos, en 3 horas, mañana o nunca"],a:[3]},
+{t:'quiz',s:20,q:"Where does the name Meraz originate from?",o:["Italy","France","Spain","Mexico"],a:[2]},
 {t:'slide',q:"Northern Spain",d:"Meraz began in northern Spain as a Spanish version of the Asturian-Leonese surname Merás. Today it is most common in Mexico."},
-{t:'quiz',s:20,q:"Where does the name Mancinas originate from?",o:["Mexico","Spain","Italy","Portugal"],a:[1,2],img:28},
+{t:'quiz',s:20,q:"Where does the name Mancinas originate from?",o:["Mexico","Spain","Italy","Portugal"],a:[1,2]},
 {t:'slide',q:"Italy and Spain",d:"Mancinas is mainly a Hispanic surname. It overlaps with Spanish names like Mancillas and Macías, and Italian ones like Mancini, from mancino, meaning left-handed."},
 {t:'quiz',s:20,q:"In Shrek 2, the Fairy Godmother is Prince Charming's mother.",o:["True","False"],a:[0]},
-{t:'quiz',who:1,s:20,q:"Who is most likely to set 15 alarms five minutes apart and sleep through every single one?",o:["Ellie","Ash","Carlos","Gael","Eddy","Mom","Dad"],a:[3],img:31},
-{t:'quiz',s:20,q:"Zoey and Joey love each other.",o:["True","False"],a:[0],img:32}
+{t:'quiz',who:1,s:10,q:"Who is most likely to set 15 alarms five minutes apart and sleep through every single one?",o:["Ellie","Ash","Carlos","Gael","Eddy","Mom","Dad"],a:[3]},
+{t:'quiz',s:20,q:"Zoey and Joey love each other.",o:["True","False"],a:[0]}
 ];
 </script>
 <script>
 {
-const app=document.getElementById('app'),KEY='famquiz1';
+const app=document.getElementById('app'),KEY='famquiz1',VER=2;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#c8202f','#1259b8','#9a5b00','#23711f','#007078','#6c35b0','#a8328f','#40505c'];
 const NAMES=['Dad','Mom','Ellie','Ash','Carlos','Gael','Eddy'];
-const fresh=()=>({all:[...NAMES],players:[...NAMES],i:-1,rec:{},adj:{},cur:0});
-let S=fresh(),left=0,tick=null,ac=null;
+const fresh=()=>({v:VER,all:[...NAMES],players:[...NAMES],i:-1,rec:{},adj:{},cur:0,boss:'Carlos'});
+let S=fresh(),left=0,tick=null,ac=null,intro=false,introT=null;
 const flagCols=['#ffc21a','#fff','#19b5b0','#ff7a3d','#ffd9e6'];
 document.getElementById('flags').innerHTML='<path d="M0 6Q600 34 1200 6" fill="none" stroke="#fff" stroke-width="3"/>'+[...Array(11)].map((_,k)=>{const x=k*110+5,y=8+13*(1-((k-5)/5.5)**2);
 return `<g transform="translate(${x} ${y})"><path fill="${flagCols[k%5]}" fill-rule="evenodd" d="M0 0H96V70L84 82 72 70 60 82 48 70 36 82 24 70 12 82 0 70ZM48 14L54 30 70 30 57 40 62 56 48 46 34 56 39 40 26 30 42 30ZM10 10L20 16 10 22ZM86 10L76 16 86 22ZM14 48A5 5 0 1 0 14.1 48ZM82 48A5 5 0 1 0 82.1 48Z"/></g>`}).join('');
 
-const isIn=(r,p)=>r.picks[p]!==undefined||!!(r.txt&&r.txt[p]);
-const secret=(r,p)=>!!(r.ph&&r.ph[p]);
+// ---- Game state. rec[i].picks[player] is always a list of answer numbers; typed rounds keep their answers in rec[i].added.
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const rec=i=>S.rec[i]||(S.rec[i]={picks:{},added:[],shown:false});
 const optsOf=i=>[...(Q[i].o||[]),...(S.rec[i]?.added||[])];
-// Which answers score. A host's correction (r.key) always wins over the default.
-function keyOf(i){const q=Q[i],r=rec(i);if(r.key)return r.key;
-  const v=Object.entries(r.picks).filter(([p])=>S.players.includes(p)).map(([,x])=>x);
-  if(q.t==='quiz')return q.a;
-  if(!v.length)return[];
-  if(q.t==='scale'){const avg=v.reduce((a,b)=>a+b,0)/v.length,d=Math.min(...v.map(x=>Math.abs(x-avg)));return[...new Set(v.filter(x=>Math.abs(Math.abs(x-avg)-d)<1e-9))]}
-  const n={};v.forEach(x=>n[x]=(n[x]||0)+1);const m=Math.max(...Object.values(n));if(m<2&&S.players.length>1)return[];return Object.keys(n).filter(x=>n[x]===m).map(Number)}
-function gain(i,p){const q=Q[i],r=S.rec[i];if(!r)return 0;
-  if(q.t==='dare')return r.dare&&r.star===p?(r.dare==='yes'?200:-100):0;
-  return r.shown&&r.picks[p]!==undefined&&keyOf(i).includes(r.picks[p])?100:0}
-const score=(p,upto=Q.length)=>Q.reduce((s,q,i)=>s+(i<upto?gain(i,p):0),0)+(S.adj[p]||0);
-const ranked=()=>S.players.map(p=>[p,score(p)]).sort((a,b)=>b[1]-a[1]);
-const ends=(i,best)=>{const v=S.players.map(p=>[p,score(p,i)]),m=(best?Math.max:Math.min)(...v.map(x=>x[1]));return v.filter(x=>x[1]===m).map(x=>x[0])};
+const cap=q=>q.t==='order'?q.o.length:q.t==='quiz'?q.a.length:1;
+const typed=q=>q.t==='open'||q.t==='type'||q.t==='best';
+const voting=i=>Q[i].t==='best'&&!!rec(i).step;
+const act=i=>{const r=rec(i);return voting(i)?(r.votes=r.votes||{}):r.picks};
+const isIn=(i,p)=>!!act(i)[p]||(!voting(i)&&!!rec(i).txt?.[p]);
+const allIn=i=>S.players.every(p=>isIn(i,p));
+const nextUp=i=>{const n=S.players.findIndex(p=>!isIn(i,p));return n<0?S.players.length:n};
+const hidden=i=>voting(i)?'vph':'ph';
+const secret=(i,p)=>!!rec(i)[hidden(i)]?.[p];
+const own=(i,p,n)=>voting(i)&&optsOf(i).length>1&&!!rec(i).picks[p]?.includes(n);
+const secsOf=i=>voting(i)?20:Q[i].s;
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 
-function beep(f,d=.12,w=0){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
-const tune=()=>[523,659,784,1047].forEach((f,k)=>beep(f,.25,k*.11));
-function stop(){clearInterval(tick);tick=null}
-function run(){stop();tick=setInterval(()=>{left--;const c=document.getElementById('clock');if(c){c.textContent=Math.max(left,0);c.classList.toggle('low',left<=5)}
-  if(left<=5&&left>0)beep(440);if(left<=0){stop();beep(220,.7);const s=document.getElementById('say');if(s&&S.cur===0)s.textContent="Time's up! 3, 2, 1, hands up! "+sayPick()}},1000)}
-function confetti(){for(let k=0;k<70;k++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${Math.random()*100}vw;background:${flagCols[k%5]};animation-delay:${Math.random()*1.5}s`;document.body.append(b);setTimeout(()=>b.remove(),6000)}}
+// ---- Question types, as shown on the big screen and on phones: [label, how it works].
+function kind(i){const q=Q[i],n=cap(q);switch(q.t){
+  case'quiz':return q.o.length===2?['True or false','']:n>1?[`Pick up to ${n}`,`${n===2?'Two':n} answers are right. ${Math.round(100/n)} points for each one you get.`]:['Pick one','Only one answer is right.'];
+  case'vote':return['Family vote','Pick one. The most popular answer scores.'];
+  case'open':return['Type anything','Match the most popular answer to score.'];
+  case'best':return voting(i)?['Vote for the best','Pick one. Whoever wrote the winner scores.']:['Type, then vote','Type your answer. Then everyone votes for the best one.'];
+  case'type':return['Type the answer','There is one right answer. Small typos are fine.'];
+  case'scale':return['Rate it 0 to 10','0 is never, 10 is always. Closest to the family average scores.'];
+  case'order':return['Put them in order',`${q.how||''} ${Math.round(100/n)} points for each one in the right spot.`.trim()]}}
+const pill=i=>{const t=kind(i)[0];return `<span class="kindtag ${t==='Pick one'||t==='True or false'?'':'hey'}">${esc(t)}</span>`};
 
-// Phones: only on the website build, where the Peer library is loaded. The big screen is the host and holds all the state.
-const net=(()=>{const off={on:()=>false,panel:()=>'',send(){},boot(){}};if(typeof Peer==='undefined')return off;
+// ---- Typed answers: ignore capitals, accents, punctuation, "a" or "the", and a plural s. Right-answer rounds also forgive a typo or two.
+const norm=w=>{w=w.toLowerCase();return w.normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim().replace(/^(a|an|the|un|una|el|la|los|las) (?=.)/,'')||w.trim()};
+const alike=(a,b)=>norm(a).replace(/s$/,'')===norm(b).replace(/s$/,'');
+function typos(a,b){let d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const e=[i];for(let j=1;j<=b.length;j++)e[j]=Math.min(d[j]+1,e[j-1]+1,d[j-1]+(a[i-1]===b[j-1]?0:1));d=e}return d[b.length]}
+const right=(q,w)=>q.ok.some(k=>{const a=norm(w),b=norm(k);return typos(a,b)<=(b.length>=8?2:b.length>=5?1:0)||(b.length>=9&&` ${a} `.includes(` ${b} `))});
+function addOpt(i,w){const q=Q[i],r=rec(i);if(q.t==='type'&&right(q,w))w=q.ok[0];let n=r.added.findIndex(x=>alike(x,w));if(n<0)n=r.added.push(w)-1;return n}
+// Before a reveal: bring in answers typed on phones, drop ones nobody kept, and make sure the right answer is on the board.
+function merge(i){const q=Q[i],r=rec(i);if(!typed(q)||voting(i))return;
+  for(const p in r.txt||{}){r.picks[p]=[addOpt(i,r.txt[p])];(r.ph=r.ph||{})[p]=1}delete r.txt;
+  const used=[...new Set(Object.values(r.picks).flat())];r.added=used.map(n=>r.added[n]);for(const p in r.picks)r.picks[p]=r.picks[p].map(n=>used.indexOf(n));
+  if(q.t==='type'&&!r.added.some(x=>right(q,x)))r.added.push(q.ok[0])}
+
+// ---- Scoring. A host's correction (r.key) always wins over the default.
+function keyOf(i){const q=Q[i],r=rec(i);if(r.key)return r.key;
+  if(q.t==='quiz'||q.t==='order')return q.a;
+  if(q.t==='type')return r.added.map((x,n)=>right(q,x)?n:-1).filter(n=>n>=0);
+  if(q.t==='best'&&r.added.length===1)return[0];
+  const v=S.players.flatMap(p=>act(i)[p]||[]);if(!v.length)return[];
+  if(q.t==='scale'){const avg=v.reduce((a,b)=>a+b,0)/v.length,d=Math.min(...v.map(x=>Math.abs(x-avg)));return[...new Set(v.filter(x=>Math.abs(Math.abs(x-avg)-d)<1e-9))]}
+  const n={};v.forEach(x=>n[x]=(n[x]||0)+1);const m=Math.max(...Object.values(n));if(q.t!=='best'&&m<2&&S.players.length>1)return[];return Object.keys(n).filter(x=>n[x]===m).map(Number)}
+function base(i,p){const q=Q[i],r=S.rec[i],v=r?.picks[p];if(!r?.shown||!v)return 0;
+  if(q.t==='order')return v.filter((x,k)=>q.a[k]===x).length*Math.round(100/q.a.length);
+  const k=keyOf(i);return Math.min(100,Math.round(v.filter(x=>k.includes(x)).length*100/Math.max(1,Math.min(cap(q),k.length))))}
+function gain(i,p){const q=Q[i],r=S.rec[i];if(!r)return 0;
+  if(q.t==='dare')return r.dare&&r.star===p?(r.dare==='yes'?200:-100):0;
+  const b=base(i,p);return b+(r.fast?Math.round(b/2*(r.at?.[p]||0)):0)}
+function streak(p,i){let n=0;for(let k=i;k>=0;k--){if(!Q[k].s||!S.rec[k]?.shown)continue;if(!gain(k,p))break;n++}return n}
+const nth=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10]||'th');
+const score=(p,upto=Q.length)=>Q.reduce((s,q,i)=>s+(i<upto?gain(i,p):0),0)+(S.adj[p]||0);
+const place=p=>1+S.players.filter(x=>score(x)>score(p)).length;
+const ranked=()=>S.players.map(p=>[p,score(p)]).sort((a,b)=>b[1]-a[1]);
+const ends=(i,best)=>{const v=S.players.map(p=>[p,score(p,i)]),m=(best?Math.max:Math.min)(...v.map(x=>x[1]));return v.filter(x=>x[1]===m).map(x=>x[0])};
+const star=i=>{const r=rec(i),t=ends(i,true);if(!t.includes(r.star))r.star=t[0];return r.star};
+
+// ---- Sound
+function beep(f,d=.12,w=0){try{audio();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const tune=()=>[523,659,784,1047].forEach((f,k)=>beep(f,.25,k*.11));
+// Countdown music: a small loop made here from oscillators and noise, so there is no audio file to load.
+let band=null,noise=null,podT=null;
+const hz=n=>440*2**((n-69)/12);
+const BASS=[45,45,52,45, 41,41,48,41, 43,43,50,43, 40,40,47,44];
+const TUNE=[69,0,72,71,69,0,76,0, 72,0,69,72,77,0,76,0, 74,0,71,74,79,0,77,76, 76,0,71,0,68,71,76,0];
+function audio(){ac=ac||new AudioContext();if(ac.state==='suspended')ac.resume();if(!noise){noise=ac.createBuffer(1,ac.sampleRate*.3|0,ac.sampleRate);const d=noise.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1}return ac}
+function hit(out,t,d,v){const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noise;f.type='highpass';f.frequency.value=5000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(f).connect(g).connect(out);n.start(t);n.stop(t+d)}
+function note(out,t,m,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz(m);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.02)}
+function hush(){if(!band)return;clearInterval(band.id);try{const g=band.g;g.gain.cancelScheduledValues(ac.currentTime);g.gain.setTargetAtTime(0,ac.currentTime,.03);setTimeout(()=>g.disconnect(),300)}catch(e){}band=null}
+function play(){hush();if(S.mute)return;try{audio();const g=ac.createGain();g.gain.value=.5;g.connect(ac.destination);let k=0,next=ac.currentTime+.06;
+  const more=()=>{if(next<ac.currentTime)next=ac.currentTime+.05;while(next<ac.currentTime+.3){const e=left<=5?.17:left<=10?.2:.235,n=k%32;
+    if(n%2===0)note(g,next,BASS[n/2],e*1.7,.42,'triangle');if(TUNE[n])note(g,next,TUNE[n],e*1.3,.13,'square');
+    hit(g,next,n%4===0?.12:.05,n%4===0?.2:.11);if(n%4===2)note(g,next,33,.12,.35,'sine');next+=e;k++}};
+  more();band={g,id:setInterval(more,60)}}catch(e){}}
+function roll(d){try{audio();const g=ac.createGain();g.gain.setValueAtTime(.15,ac.currentTime);g.gain.linearRampToValueAtTime(.7,ac.currentTime+d);g.connect(ac.destination);for(let t=0;t<d;t+=.05)hit(g,ac.currentTime+t,.06,.35);setTimeout(()=>g.disconnect(),d*1000+300)}catch(e){}}
+function stop(){clearInterval(tick);tick=null;clearTimeout(podT);clearTimeout(introT);intro=false;hush()}
+function run(){stop();play();tick=setInterval(()=>{left--;const c=document.getElementById('clock');if(c){c.textContent=Math.max(left,0);c.classList.toggle('low',left<=5)}
+  if(left<=5&&left>0)beep(440);if(left<=0){stop();beep(220,.7);net.send();net.auto();const s=document.getElementById('say');if(s&&!net.on()&&S.cur===0&&cap(Q[S.i])===1&&!typed(Q[S.i]))s.textContent="Time's up! 3, 2, 1, hands up! "+sayPick()}},1000)}
+function confetti(){for(let k=0;k<70;k++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${Math.random()*100}vw;background:${flagCols[k%5]};animation-delay:${Math.random()*1.5}s`;document.body.append(b);setTimeout(()=>b.remove(),6000)}}
+// Keep screens from going to sleep in the middle of a game, where the browser allows it.
+let lock=null;const awake=()=>{if(!document.hidden&&navigator.wakeLock&&(!lock||lock.released))navigator.wakeLock.request('screen').then(l=>lock=l,()=>{})};
+document.addEventListener('visibilitychange',awake);document.addEventListener('click',awake);
+
+// What the host can do right now. The big screen's buttons and the phone remote both follow this.
+const showLabel=i=>Q[i].t==='best'&&!voting(i)?'Start the vote':'Reveal';
+const last=i=>i===Q.length-1;
+function controls(){const i=S.i,q=Q[i];if(S.scores)return[['close','Back to the game']];
+  if(i<0)return S.players.length>1?[['begin',Object.keys(S.rec).length?'Keep playing':'Start the game']]:[];
+  if(!q)return S.pod>=3?[]:[['podium','Skip to the winner']];
+  if(intro)return[['kick','Start now']];
+  if(q.t==='dare'&&!rec(i).dare)return[['yes','Secret told, +200'],['no','Refused, −100']];
+  if(!q.s||rec(i).shown)return[['next',last(i)?'See who won':'Next']];
+  return[['show',showLabel(i)]]}
+
+// ---- Phones: only on the website build, where the Peer library is loaded. The big screen is the host and holds all the state.
+const net=(()=>{const off={on:()=>false,panel:()=>'',send(){},boot(){},auto(){}};if(typeof Peer==='undefined')return off;
   const conns={},ID='famquiz26-',opt=window.PEER_OPTIONS||{};let peer=null,state='Connecting…';
-  const link=()=>location.href.split(/[?#]/)[0]+'?room='+S.code;
-  const view=p=>{const i=S.i,q=Q[i],b={players:S.players,taken:Object.keys(conns).filter(x=>conns[x]&&conns[x].open),me:p,i};
-    if(!p)return b;if(!q)return{...b,mode:i<0?'wait':'end',msg:i<0?"You're in! Waiting for the game to start.":`You finished with ${score(p)} points.`};
-    if(!q.s)return{...b,mode:'wait',msg:'Look at the big screen!'};
-    const r=rec(i);if(r.shown){const g=gain(i,p);return{...b,mode:'wait',msg:`${g?'+100! ':isIn(r,p)?'No points this time. ':'No answer in. '}You have ${score(p)} points.`}}
-    return{...b,mode:'ask',t:q.t,q:q.q,o:q.o||[],pick:r.picks[p]??null,txt:r.txt?.[p]||''}};
-  const send=()=>{for(const p in conns)if(conns[p]?.open)conns[p].send(JSON.stringify(view(p)))};
+  const link=()=>location.href.split(/[?#]/)[0]+'?room='+S.code,up=p=>!!conns[p]?.open;
+  function result(i,p){const q=Q[i],r=rec(i),o=optsOf(i),v=r.picks[p],k=keyOf(i),b=base(i,p),sure=q.t==='quiz'||q.t==='type',said=x=>q.t==='order'?x.map(n=>o[n]).join(', '):list(x.map(n=>o[n]));
+    const title=b?(sure?(b===100?'Correct!':'One right!'):q.t==='order'?(b===100?'Perfect order!':`${v.filter((x,n)=>q.a[n]===x).length} in the right spot`):q.t==='best'?'Your answer won!':'You scored!'):v?(sure?'Wrong!':q.t==='order'?'None in the right spot':'No points this time'):'No answer';
+    return{mode:'result',title,gain:gain(i,p),streak:streak(p,i),yours:v?said(v):'',fact:q.fact||'',
+      label:sure?(k.length>1&&q.t==='quiz'?'Right answers':'Right answer'):{order:'Right order',scale:'Closest to the family average',best:'Top answer'}[q.t]||'Most popular',answer:k.length?said(q.t==='type'?k.slice(0,1):k):q.t==='best'?'Nobody typed one':'No two answers matched'}}
+  const view=p=>{const i=S.i,q=Q[i],b={players:S.players,taken:Object.keys(conns).filter(up),me:p,i};if(!p)return b;
+    if(p===S.boss)b.ctl=controls();
+    if(i>=Q.length-1&&!(i>=Q.length&&S.pod>=3)&&(!q||rec(i).shown))b.hide=1;else Object.assign(b,{total:score(p),place:S.players.some(x=>score(x))?nth(place(p)):'',of:S.players.length});
+    if(i<0)return{...b,mode:'wait',msg:"You're in! Waiting for the big screen."};
+    if(!q)return{...b,mode:'end',win:S.pod>=3&&place(p)===1,msg:!(S.pod>=3)?'Look at the big screen! Who won?':`You finished ${nth(place(p))} with ${score(p)} points${place(p)===1?'. You win!':'.'}`};
+    if(q.t==='trick')return{...b,mode:'wait',msg:q.q,sub:ends(i,false).includes(p)?"You're in last place. Socks on your hands for the next round!":'Look at the big screen.'};
+    if(q.t==='dare')return{...b,mode:'wait',msg:q.q,sub:star(i)!==p?`${star(i)} is in the lead and owes us a secret.`:rec(i).dare?'Thanks for playing along.':"You're in the lead. Tell a secret, or lose points!"};
+    if(!q.s)return{...b,mode:'wait',msg:q.q,sub:q.d};
+    const r=rec(i),[tag,how]=kind(i);if(r.shown)return{...b,q:q.q,...result(i,p)};
+    if(intro)return{...b,mode:'intro',tag,how,q:q.q};
+    const w=typed(q)&&!voting(i),o=optsOf(i);
+    return{...b,mode:'ask',tag,how,q:q.q,typing:w,order:q.t==='order',scale:q.t==='scale',cap:cap(q),o:w?[]:o,no:w?[]:o.map((_,n)=>n).filter(n=>own(i,p,n)),pick:w?null:act(i)[p]||null,txt:w?r.txt?.[p]||(r.picks[p]?o[r.picks[p][0]]:''):'',left:Math.max(left,0),run:!!tick}};
+  const send=()=>{for(const p in conns)if(up(p))conns[p].send(JSON.stringify(view(p)))};
+  const note=()=>{const j=Object.keys(conns).filter(up);return state||(j.length?'Joined: '+list(j):'No phones yet')};
   const refresh=()=>{const e=document.getElementById('joinState');if(e)e.textContent=note()};
-  const note=()=>{const j=Object.keys(conns).filter(p=>conns[p]?.open);return state||(j.length?'Joined: '+list(j):'No phones yet')};
+  // The remote presses the same buttons as the big screen, and only ones that are showing. The short gap stops double taps.
+  let lastCmd=0;function command(p,m){if(p!==S.boss||m.i!==S.i||Date.now()-lastCmd<500||!controls().some(x=>x[0]===m.cmd&&x[1]===m.label))return;lastCmd=Date.now();
+    document.querySelector(m.cmd==='yes'||m.cmd==='no'?`[data-dare=${m.cmd}]`:`[data-do=${m.cmd}]`)?.click()}
   function heard(c,raw){let m;try{m=JSON.parse(raw)}catch(e){return}if(!m||typeof m!=='object')return;
     if(m.join!==undefined){if(!S.players.includes(m.join))return c.send(JSON.stringify(view(null)));if(c.who&&conns[c.who]===c)delete conns[c.who];const old=conns[m.join];conns[m.join]=c;c.who=m.join;if(old&&old!==c)old.close();refresh();return send()}
-    const p=c.who,q=Q[S.i];if(!p||conns[p]!==c||!S.players.includes(p)||!q||!q.s||m.i!==S.i)return;const r=rec(S.i);if(r.shown)return;
-    if(q.t==='open'){const w=String(m.txt||'').trim().slice(0,40);if(!w)return;(r.txt=r.txt||{})[p]=w;delete r.picks[p]}
-    else{if(!Number.isInteger(m.pick)||m.pick<0||m.pick>=q.o.length)return;r.picks[p]=m.pick;(r.ph=r.ph||{})[p]=1}
-    beep(600,.06);if(S.scores){save();return send()}
-    const el=document.getElementById('word'),typed=el&&el.value;const nx=S.players.findIndex(x=>!isIn(r,x));S.cur=nx<0?S.players.length:nx;if(nx<0)stop();draw();const e2=document.getElementById('word');if(typed&&e2)e2.value=typed}
+    const p=c.who,i=S.i,q=Q[i];if(!p||conns[p]!==c||!S.players.includes(p))return;if(m.cmd!==undefined)return command(p,m);
+    if(!q||!q.s||m.i!==i)return;const r=rec(i);if(r.shown||left<=0||intro)return send();
+    if(typed(q)&&!voting(i)){const w=typeof m.txt==='string'?m.txt.trim().slice(0,60):'';if(!w)return;(r.txt=r.txt||{})[p]=w;delete r.picks[p]}
+    else{if(!Array.isArray(m.pick))return;const v=[...new Set(m.pick)],n=optsOf(i).length;if(!v.length||v.length>cap(q)||!v.every(x=>Number.isInteger(x)&&x>=0&&x<n&&!own(i,p,x)))return;act(i)[p]=v;(r[hidden(i)]=r[hidden(i)]||{})[p]=1}
+    if(q.t!=='best')(r.at=r.at||{})[p]=left/secsOf(i);auto();beep(600,.06);
+    const cu=S.players[S.cur];if(cu===undefined||cu===p)S.cur=nextUp(i);if(allIn(i))stop();if(S.scores){save();return send()}
+    const el=document.getElementById('word'),keep=el&&el.value;draw();const e2=document.getElementById('word');if(keep&&e2)e2.value=keep}
   function open(){if(!S.code){S.code=[...Array(4)].map(()=>'ABCDEFGHJKMNPQRSTUVWXYZ'[Math.random()*23|0]).join('');save()}
     peer=new Peer(ID+S.code,opt);
     peer.on('open',()=>{state='';refresh()});
     peer.on('connection',c=>{c.on('open',()=>c.send(JSON.stringify(view(null))));c.on('data',d=>heard(c,d));c.on('close',()=>{if(conns[c.who]===c)delete conns[c.who];refresh()})});
     peer.on('disconnected',()=>{if(!peer.destroyed)setTimeout(()=>{try{peer.reconnect()}catch(e){}},2000)});
     peer.on('error',e=>{if(e.type==='unavailable-id'||e.type==='network'||e.type==='server-error'){state="Can't open the room yet, trying again. You can still tap answers in here.";refresh();peer.destroy();setTimeout(open,4000)}})}
-  return{on:()=>Object.values(conns).some(c=>c&&c.open),send,boot:open,
-    panel:()=>{const g=qrcode(0,'M');g.addData(link());g.make();return `<div id="join">${g.createSvgTag({cellSize:4,margin:0,scalable:true})}<div><h2>Answer from phones</h2><p>Scan this, or skip it and tap everyone's answers in here. Room <b>${S.code}</b></p><p id="joinState">${esc(note())}</p></div></div>`}}})();
-function phone(code){document.getElementById('flags').style.height='46px';let c=null,peer=null,V=null,me='',msg='Joining the game…',last='';
+  // With every player on a phone, move on by itself once all answers are in or time runs out.
+  let due=null;function auto(){clearTimeout(due);const i=S.i;due=setTimeout(()=>{const r=S.rec[i];if(S.i!==i||S.scores||intro||!r||r.shown||!S.players.every(up)||!(left<=0||allIn(i)))return;document.querySelector('[data-do=show]')?.click()},1800)}
+  return{auto,on:()=>Object.keys(conns).some(up),send,boot:open,
+    panel:()=>{const g=qrcode(0,'M');g.addData(link());g.make();const boss=S.players.includes(S.boss)?S.boss:'nobody';return `<div id="join">${g.createSvgTag({cellSize:4,margin:0,scalable:true})}<div><h2>Join from your phone</h2><p>Scan the code and tap your name. Room <b>${S.code}</b></p><p id="joinState" role="status">${esc(note())}</p></div></div>
+      <form id="code" class="row"><input id="roomIn" maxlength="4" autocapitalize="characters" autocomplete="off" aria-label="Room code" placeholder="Room code"><button>Join</button></form>
+      <div class="row set"><button data-do="boss">Phone remote: ${esc(boss)}</button><button data-do="fast" aria-pressed="${!!S.fast}">Speed bonus: ${S.fast?'on, up to 50 extra':'off'}</button></div>`}}})();
+
+// ---- The phone screen. It only shows what the big screen sends and sends back taps.
+function phone(code){document.getElementById('flags').style.height='46px';let c=null,peer=null,V=null,me='',msg='Joining the game…',prev='';
   try{me=sessionStorage.getItem('famme'+code)||''}catch(e){}
-  const show=()=>{if(!V)return app.innerHTML=`<div class="phone"><h2>${esc(msg)}</h2></div>`;
-    let h='';if(!V.me)h=`<h2>Who are you?</h2><div class="opts">${V.players.map((p,n)=>`<button class="opt" style="background:${COL[n%8]}" data-me="${esc(p)}"><span>${esc(p)}${V.taken.includes(p)?' (already joined)':''}</span></button>`).join('')}</div>`;
-    else if(V.mode==='ask')h=`<h2>${esc(V.q)}</h2>${V.t==='open'?`<form id="say2" class="row"><input id="w2" maxlength="40" autocomplete="off" aria-label="Your answer" placeholder="Your answer" value="${esc(V.txt)}"><button class="go">${V.txt?'Change it':'Send'}</button></form>`:`<div class="opts ${V.t==='scale'?'scale':''}">${V.o.map((x,n)=>`<button class="opt" style="background:${COL[n%8]}" data-pick="${n}" aria-pressed="${V.pick===n}">${V.t==='scale'?`<b>${esc(x)}</b>`:`<b>${n+1}</b><span>${esc(x)}</span>`}</button>`).join('')}</div>`}${V.pick!==null||V.txt?'<p class="kind">Your answer is in. You can change it until the reveal.</p>':''}`;
-    else h=`<h2>${esc(V.msg)}</h2>`;
-    app.innerHTML=`<div class="phone">${V.me?`<p>Playing as <b>${esc(V.me)}</b></p>`:''}${h}</div>`;
-    const f=document.getElementById('say2');if(f)f.onsubmit=e=>{e.preventDefault();c&&c.open&&c.send(JSON.stringify({i:V.i,txt:document.getElementById('w2').value}))}};
-  app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!c||!c.open)return;if(b.dataset.me){me=b.dataset.me;try{sessionStorage.setItem('famme'+code,me)}catch(x){}c.send(JSON.stringify({join:me}))}
-    if(b.dataset.pick!==undefined)c.send(JSON.stringify({i:V.i,pick:+b.dataset.pick}))});
-  let wait=null;const retry=()=>{if(wait)return;msg='Reconnecting…';V=null;last='';show();wait=setTimeout(()=>{wait=null;go()},2500)};
+  let end=0,tm=null,sent=false,sel=[],selK='';const secs=()=>V.run?Math.max(0,Math.ceil((end-Date.now())/1000)):V.left;
+  const tell=o=>{if(c&&c.open)c.send(JSON.stringify({i:V.i,...o}))},eq=(a,b)=>JSON.stringify(a||[])===JSON.stringify(b||[]);
+  const ding=()=>{const t=secs(),k=document.getElementById('pclock'),w=document.getElementById('w2'),sub=document.getElementById('sub');if(!k)return;k.textContent=t;k.classList.toggle('low',t<=5);
+    const draft=V.cap>1&&sel.length>0&&!eq(sel,V.pick);
+    if(V.run&&end-Date.now()<900&&!sent){if(w&&w.value.trim()&&w.value.trim()!==V.txt){sent=true;tell({txt:w.value})}else if(draft){sent=true;tell({pick:sel})}}
+    const late=t<=0;document.getElementById('ans').classList.toggle('late',late);document.querySelectorAll('#ans button,#ans input').forEach(x=>x.disabled=late||x.dataset.no==='1');
+    if(sub&&!late)sub.disabled=!draft||(V.order&&sel.length<V.cap);
+    const has=!!V.pick||!!V.txt;document.getElementById('pnote').textContent=late?(has?"Time's up. Your answer is locked in.":"Time's up. You didn't answer this one."):draft?(V.order&&sel.length<V.cap?`Tap ${V.cap-sel.length} more.`:'Not sent yet. Tap Submit.'):has?'Your answer is in. You can change it until time runs out.':V.run?'':'The timer is paused.'};
+  const opts=()=>`<div class="opts ${V.scale?'scale':''}">${V.o.map((x,n)=>{const at=sel.indexOf(n),no=V.no.includes(n);return `<button class="opt" style="background:${COL[n%8]}" data-pick="${n}" ${no?'data-no="1"':''} aria-pressed="${at>=0}">${V.scale?`<b>${esc(x)}</b>`:`<b>${V.order?(at<0?'·':at+1):n+1}</b><span>${esc(x)}${no?' (yours)':''}</span>`}</button>`}).join('')}</div>${V.cap>1?`<div class="row two"><button id="sub" class="go">Submit${V.order?'':` ${sel.length} of ${V.cap}`}</button>${sel.length?'<button id="clr">Clear</button>':''}</div>`:''}`;
+  const show=()=>{clearInterval(tm);if(!V)return app.innerHTML=`<div class="phone"><h2>${esc(msg)}</h2></div>`;
+    const key=V.i+(V.tag||V.mode),old=document.getElementById('w2'),keep=old&&key===selK?old.value:null;if(key!==selK){selK=key;sel=[...(V.pick||[])];sent=false}else if(V.pick&&(V.cap===1||!sel.length))sel=[...V.pick];
+    const tag=V.tag?`<span class="kindtag ${V.tag==='Pick one'||V.tag==='True or false'?'':'hey'}">${esc(V.tag)}</span>`:'';let h='';
+    if(!V.me)h=`<h2>Who are you?</h2><div class="opts">${V.players.map((p,n)=>`<button class="opt" style="background:${COL[n%8]}" data-me="${esc(p)}"><span>${esc(p)}${V.taken.includes(p)?' (already joined)':''}</span></button>`).join('')}</div>`;
+    else if(V.mode==='intro')h=`<div class="ready">${tag}<h2>${esc(V.q)}</h2><p>${esc(V.how)}</p><p class="kind">Get ready…</p></div>`;
+    else if(V.mode==='ask')h=`${tag}<h2>${esc(V.q)}</h2>${V.how?`<p class="how">${esc(V.how)}</p>`:''}<div id="ans" class="${sel.length===V.cap&&!V.typing?'picked':''}">${V.typing?`<form id="say2" class="row"><input id="w2" maxlength="60" autocomplete="off" aria-label="Your answer" placeholder="Your answer" value="${esc(keep??V.txt)}"><button class="go">${V.txt?'Change it':'Send'}</button></form>${V.txt?`<p class="how">You said: <b>${esc(V.txt)}</b></p>`:''}`:opts()}</div><p class="kind" id="pnote" role="status"></p>`;
+    else if(V.mode==='result')h=`<div class="result ${V.gain?'yes':''}"><h2>${esc(V.title)}</h2>${V.gain?`<p class="big">+${V.gain}</p>`:''}${V.yours?`<p>You said: <b>${esc(V.yours)}</b></p>`:''}<p>${esc(V.label)}: <b>${esc(V.answer)}</b></p>${V.fact?`<p>${esc(V.fact)}</p>`:''}${V.streak>1?`<p>${V.streak} in a row!</p>`:''}</div>`;
+    else h=`<h2>${esc(V.msg)}</h2>${V.sub?`<p class="how">${esc(V.sub)}</p>`:''}`;
+    app.innerHTML=`<div class="phone">${V.me?`<div class="phead"><span><b>${esc(V.me)}</b>${V.hide?'':`<br>${V.total} points${V.place?`, ${esc(V.place)} of ${V.of}`:''}`}</span>${V.mode==='ask'?'<span class="clock" id="pclock" aria-label="Seconds left"></span>':''}</div>`:''}${h}${V.ctl&&V.ctl.length?`<div class="remote"><p>You have the remote</p><div class="row">${V.ctl.map(x=>`<button data-cmd="${esc(x[0])}">${esc(x[1])}</button>`).join('')}</div></div>`:''}</div>`;
+    const f=document.getElementById('say2');if(f)f.onsubmit=e=>{e.preventDefault();const w=document.getElementById('w2');w.blur();tell({txt:w.value})};
+    if(V.me&&V.mode==='ask'){ding();tm=setInterval(ding,200)}};
+  // Other people's answers only move the clock, so they never redraw the page under someone who is typing.
+  const gist=v=>v&&JSON.stringify({...v,left:0,run:0,taken:v.me?0:v.taken});
+  app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!c||!c.open||!V)return;const d=b.dataset;
+    if(d.me){me=d.me;try{sessionStorage.setItem('famme'+code,me)}catch(x){}return c.send(JSON.stringify({join:me}))}
+    if(d.cmd)return tell({cmd:d.cmd,label:b.textContent});
+    if(b.id==='sub')return tell({pick:sel});if(b.id==='clr'){sel=[];return show()}
+    if(d.pick!==undefined){const n=+d.pick;if(V.cap===1)return tell({pick:[n]});if(sel.includes(n))sel=sel.filter(x=>x!==n);else if(sel.length<V.cap)sel=[...sel,n];else if(!V.order)sel=[...sel.slice(1),n];show()}});
+  let wait=null;const retry=why=>{if(wait)return;msg=typeof why==='string'?why:'Reconnecting…';V=null;prev='';show();wait=setTimeout(()=>{wait=null;go()},2500)};
   function go(){if(peer)peer.destroy();const p=peer=new Peer(window.PEER_OPTIONS||{});const mine=f=>(...a)=>{if(p===peer)f(...a)};
     p.on('open',mine(()=>{c=p.connect('famquiz26-'+code,{reliable:true});c.on('open',mine(()=>{if(me)c.send(JSON.stringify({join:me}))}));
-      c.on('data',mine(d=>{if(d===last)return;let v;try{v=JSON.parse(d)}catch(e){return}if(!v.me&&me&&v.players.includes(me))return;last=d;V=v;show()}));c.on('close',mine(retry))}));
-    p.on('error',mine(retry))}
+      c.on('data',mine(d=>{if(d===prev)return;let v;try{v=JSON.parse(d)}catch(e){return}if(!v.me&&me&&v.players.includes(me))return;prev=d;const same=gist(V)===gist(v);if(v.left>1)sent=false;V=v;if(v.left!==undefined)end=Date.now()+v.left*1000;if(same&&document.getElementById('pclock'))ding();else{show();if(v.win)confetti()}}));c.on('close',mine(()=>retry()))}));
+    p.on('error',mine(e=>retry(e.type==='peer-unavailable'?`Can't find room ${code}. Is the game open on the big screen? Trying again…`:'')))}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!c||!c.open))retry()});show();go()}
 
+// ---- The big screen
 const board=edit=>{const r=ranked(),m=Math.max(100,...r.map(x=>x[1]));return `<div class="board">${r.map(([p,s])=>`<div class="line"><span>${esc(p)}</span><span class="track"><i style="width:${Math.max(0,s)/m*100}%"></i></span><span class="row">${edit?`<button data-adj="-50" data-p="${esc(p)}" aria-label="Take 50 from ${esc(p)}">−</button>`:''}<b>${s}</b>${edit?`<button data-adj="50" data-p="${esc(p)}" aria-label="Give 50 to ${esc(p)}">+</button>`:''}</span></div>`).join('')}</div>`};
-const top=()=>`<div class="row top"><span>${S.i+1} of ${Q.length}</span><span class="row"><button data-do="back">Back</button><button data-do="scores">Scores</button></span></div>`;
-const sayPick=()=>{const p=S.players[S.cur],t=Q[S.i].t;return p===undefined?'Everyone is in. Ready to reveal?':t==='open'?`Type ${p}'s answer, or tap one that's already up.`:`Tap ${p}'s answer.`};
+const top=()=>`<div class="row top"><span>${S.i+1} of ${Q.length}</span><span class="row">${Q[S.i].s?`<button data-do="music" aria-pressed="${!S.mute}">Music: ${S.mute?'off':'on'}</button>`:''}<button data-do="home">${typeof Peer==='undefined'?'Players':'Join code'}</button><button data-do="back">Back</button><button data-do="scores">Scores</button></span></div>`;
+function sayPick(){const i=S.i,q=Q[i],p=S.players[S.cur],n=cap(q);if(p===undefined)return showLabel(i)==='Reveal'?'Everyone is in. Ready to reveal?':'Everyone is in. Ready to vote?';
+  if(voting(i))return `Tap ${p}'s vote.`;if(typed(q))return `Type ${p}'s answer, or tap one that's already up.`;
+  return q.t==='order'?`Tap them in ${p}'s order, first to last.`:n>1?`Tap ${p}'s answers, up to ${n}.`:`Tap ${p}'s answer.`}
+function saying(i){const q=Q[i],any=S.players.some(p=>isIn(i,p));
+  if(!tick&&left>0&&!allIn(i)&&left===secsOf(i))return 'The timer is paused. Tap the clock to start it.';
+  if(net.on())return 'Answer on your phone. No phone? '+sayPick();
+  if(S.cur===0&&!any&&!typed(q)&&q.t!=='order')return `Pick in secret, then hold up your fingers together${cap(q)>1?', one answer per hand':''}. `+sayPick();
+  if(S.cur===0&&!any&&q.t==='order')return 'Write your order down first. '+sayPick();return sayPick()}
+function tally(i){const g={};S.players.forEach(p=>{const x=gain(i,p);if(x)(g[x]=g[x]||[]).push(p)});const k=Object.keys(g).map(Number).sort((a,b)=>b-a);
+  if(k.length)return rec(i).fast?`Points to ${list(k.flatMap(x=>g[x]))}!`:k.map(x=>`${x} points to ${list(g[x])}`).join('. ')+'!';
+  return Q[i].t==='vote'||Q[i].t==='open'?'No two answers match, so nobody scores!':'Nobody gets points!'}
 
 function draw(){save();net.send();const i=S.i,q=Q[i];
-  if(i<0)return start();if(i>=Q.length)return finish();
-  if(q.t==='slide'||q.t==='trick'||q.t==='dare')return slide(q,i);
-  const r=rec(i),o=optsOf(i),k=r.shown?keyOf(i):[],pics=q.oi&&typeof PHOTOS!=='undefined'&&PHOTOS,img=q.img&&typeof PHOTOS!=='undefined'&&PHOTOS;
-  const kind={quiz:q.a&&q.a.length>1?'More than one answer is right':'',vote:'Family vote. The most popular answer scores',open:'Say anything. Matching the most popular answer scores',scale:'0 is never, 10 is always. Closest to the family average scores'}[q.t];
-  let msg;if(r.shown){const w=S.players.filter(p=>gain(i,p));const v=Object.entries(r.picks).filter(([p])=>S.players.includes(p)).map(x=>x[1]);
-    msg=(q.t==='scale'&&v.length?`Family average: ${(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1)}. `:'')+(w.length?`100 points to ${list(w)}!`:q.t==='vote'||q.t==='open'?'No two answers match, so nobody scores!':'Nobody gets points!')}
-  app.innerHTML=top()+`<section class="q ${img?'pic':''}"><div><h2>${esc(q.q)}</h2>${kind?`<p class="kind">${kind}</p>`:''}</div>${img?`<img src="img/${q.img}.jpg" alt="">`:''}</section>
-  <div class="opts ${q.t==='scale'?'scale':''} ${r.shown?'shown':''}">${o.map((x,n)=>`<button class="opt ${k.includes(n)?'ok':''}" style="background:${COL[n%8]}" data-opt="${n}">${q.t==='scale'?`<b>${esc(x)}</b>`:`<b>${n+1}</b>${pics?`<img src="img/${q.oi[n]}.jpg" alt="Photo ${n+1}">`:`<span>${esc(x)}</span>`}`}<span class="who">${S.players.filter(p=>r.picks[p]===n&&(r.shown||!secret(r,p))).map(p=>`<span class="tag">${esc(p)}</span>`).join('')}</span></button>`).join('')}</div>
-  ${r.shown?`<div class="row bar"><p class="say big">${esc(msg)}</p>${q.fact?`<p>${esc(q.fact)}</p>`:''}<p>Disagree with the answer? Tap a different one to change it.</p><button class="go" data-do="next">Next</button></div>${board()}`
-  :`<div class="row bar"><p class="say" id="say">${esc((net.on()?'Answer on your phone. No phone? ':S.cur===0&&!Object.keys(r.picks).length&&q.t!=='open'?'Pick in secret, then hold up that many fingers together. ':'')+sayPick())}</p>
-   ${q.t==='open'?`<form id="add" class="row" style="width:100%"><input id="word" maxlength="40" autocomplete="off" aria-label="Answer" style="flex:1 1 200px;width:auto"><button>Add answer</button></form>`:''}
-   <span class="row">${S.players.map((p,n)=>`<button class="chip ${isIn(r,p)?'done':''}" aria-pressed="${n===S.cur}" data-cur="${n}">${esc(p)}</button>`).join('')}</span>
-   <span class="row"><button class="clock" id="clock" data-do="clock" aria-label="Pause or restart the timer">${Math.max(left,0)}</button><button class="go" data-do="show">Reveal</button></span></div>`}`;
-  const f=document.getElementById('add');if(f){document.getElementById('word').focus();f.onsubmit=e=>{e.preventDefault();const w=document.getElementById('word').value.trim();if(!w)return;let n=optsOf(i).findIndex(x=>x.toLowerCase()===w.toLowerCase());if(n<0){r.added.push(w);n=optsOf(i).length-1}pick(n)}}
+  if(i<0)return start();if(i>=Q.length)return finish();if(!q.s)return slide(q,i);
+  if(intro){app.innerHTML=top()+`<section class="slide ready">${pill(i)}<h2>${esc(q.q)}</h2><p>${esc(kind(i)[1])}</p><div class="fill"><i></i></div><div class="row"><button class="go" data-do="kick">Start now</button></div></section>`;return}
+  const r=rec(i),o=optsOf(i),k=r.shown?keyOf(i):[],vote=voting(i),st=act(i),me=S.players[S.cur],write=typed(q)&&!vote;let ids=o.map((_,n)=>n);
+  if(write&&!r.shown)ids=ids.filter(n=>S.players.some(p=>r.picks[p]?.includes(n)&&!secret(i,p)));if(r.shown&&q.t==='order')ids=q.a;
+  const tags=n=>S.players.filter(p=>st[p]?.includes(n)&&(r.shown||!secret(i,p))&&!(r.shown&&q.t==='order'&&st[p].indexOf(n)!==q.a.indexOf(n))).map(p=>`<span class="tag">${esc(p)}${q.t==='order'&&!r.shown?' '+nth(st[p].indexOf(n)+1):''}</span>`).join('');
+  const by=n=>r.shown&&q.t==='best'?`<small>by ${esc(list(S.players.filter(p=>r.picks[p]?.includes(n))))}</small>`:'';
+  const v=S.players.flatMap(p=>st[p]||[]),avg=r.shown&&q.t==='scale'&&v.length?`Family average: ${(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1)}. `:'';
+  app.innerHTML=top()+`<section class="q">${pill(i)}<h2>${esc(q.q)}</h2>${kind(i)[1]?`<p class="kind">${esc(kind(i)[1])}</p>`:''}</section>
+  <div class="opts ${q.t==='scale'?'scale':''} ${r.shown?'shown':''}">${ids.map((n,at)=>`<button class="opt ${k.includes(n)?'ok':''}" style="background:${COL[n%8]}" data-opt="${n}" ${!r.shown&&me!==undefined&&own(i,me,n)?'disabled':''}>${q.t==='scale'?`<b>${esc(o[n])}</b>`:`<b>${(r.shown&&q.t==='order'?at:n)+1}</b><span>${esc(o[n])}${by(n)}</span>`}<span class="who">${tags(n)}</span></button>`).join('')}</div>
+  ${r.shown?`<div class="row bar"><p class="say big">${esc(avg+tally(i))}</p>${q.fact?`<p>${esc(q.fact)}</p>`:''}<p>${q.t==='order'?'Names show who had it in the right spot.':cap(q)===1&&q.t==='quiz'?'Disagree with the answer? Tap a different one to change it.':'Disagree? Tap an answer to count it or take it away.'}</p><button class="go" data-do="next">${last(i)?'See who won':'Next'}</button></div>${last(i)?'':board()}`
+  :`<div class="row bar"><p class="say" id="say">${esc(saying(i))}</p>
+   ${write?`<form id="add" class="row" style="width:100%"><input id="word" maxlength="60" autocomplete="off" aria-label="Answer" style="flex:1 1 200px;width:auto"><button>Add answer</button></form>`:''}
+   <span class="row">${S.players.map((p,n)=>`<button class="chip ${isIn(i,p)?'done':''}" aria-pressed="${n===S.cur}" data-cur="${n}">${esc(p)}</button>`).join('')}</span>
+   <span class="row"><span>${S.players.filter(p=>isIn(i,p)).length} of ${S.players.length} in</span><button class="clock" id="clock" data-do="clock" aria-label="Pause or restart the timer">${Math.max(left,0)}</button><button class="go" data-do="show">${showLabel(i)}</button></span></div>`}`;
+  const f=document.getElementById('add');if(f){document.getElementById('word').focus();f.onsubmit=e=>{e.preventDefault();const w=document.getElementById('word').value.trim();if(w)pick(addOpt(i,w))}}
 }
-function merge(r){for(const p in r.txt||{}){const w=r.txt[p];let n=r.added.findIndex(x=>x.toLowerCase()===w.toLowerCase());if(n<0)n=r.added.push(w)-1;r.picks[p]=n}delete r.txt}
-function pick(n){const r=rec(S.i),p=S.players[S.cur];if(p===undefined)return;r.picks[p]=n;if(r.ph)delete r.ph[p];if(r.txt)delete r.txt[p];beep(600,.06);
-  const nx=S.players.findIndex(x=>!isIn(r,x));S.cur=nx<0?S.players.length:nx;if(nx<0)stop();draw()}
-function slide(q,i){const img=q.img&&typeof PHOTOS!=='undefined'&&PHOTOS?`<img src="img/${q.img}.jpg" alt="">`:'';let mid='',btn='<button class="go" data-do="next">Next</button>';
+function pick(n){const i=S.i,q=Q[i],r=rec(i),p=S.players[S.cur],st=act(i),c=cap(q);if(p===undefined||own(i,p,n))return;
+  const had=secret(i,p)?[]:st[p]||[],v=c===1?[n]:had.includes(n)?had.filter(x=>x!==n):had.length<c?[...had,n]:had;
+  if(v.length)st[p]=v;else delete st[p];if(r[hidden(i)])delete r[hidden(i)][p];if(!voting(i)&&r.txt)delete r.txt[p];if(r.at)delete r.at[p];beep(600,.06);
+  if(v.length>=c){S.cur=nextUp(i);if(S.cur>=S.players.length)stop()}draw()}
+function reveal(){const i=S.i,r=rec(i);stop();merge(i);
+  if(Q[i].t==='best'&&!r.step&&r.added.length>1){r.step=1;r.votes={};r.vph={};S.cur=0;left=secsOf(i);run();return draw()}
+  r.shown=true;r.fast=!!S.fast;S.players.some(p=>gain(i,p))?tune():beep(180,.6);draw()}
+function slide(q,i){let mid='',btn=`<button class="go" data-do="next">${last(i)?'See who won':'Next'}</button>`;
   if(q.t==='trick')mid=`<p class="big">${esc(list(ends(i,false)))}</p>`;
-  if(q.t==='dare'){const r=rec(i),top=ends(i,true);if(!top.includes(r.star))r.star=top[0];
-    mid=`<p class="big">${esc(r.star)}</p>${top.length>1?`<div class="row">Tied for first, so pick who goes: ${top.map(p=>`<button data-star="${esc(p)}">${esc(p)}</button>`).join('')}</div><br>`:''}`;
+  if(q.t==='dare'){const r=rec(i),t=ends(i,true);star(i);
+    mid=`<p class="big">${esc(r.star)}</p>${t.length>1&&!r.dare?`<div class="row">Tied for first, so pick who goes: ${t.map(p=>`<button data-star="${esc(p)}">${esc(p)}</button>`).join('')}</div><br>`:''}`;
     btn=r.dare?`<p class="big">${r.dare==='yes'?'+200':'−100'} for ${esc(r.star)}</p>${btn}`:'<button class="go" data-dare="yes">Secret told, +200</button><button data-dare="no">Refused, −100</button>'}
-  app.innerHTML=top_()+`<section class="slide">${img}<h2>${esc(q.q)}</h2>${mid}<p>${esc(q.d)}</p><div class="row">${btn}</div></section>`}
-const top_=top;
-function start(){const going=Object.keys(S.rec).length;app.innerHTML=`<section class="start"><div><h1>How well do you know your family?</h1><p class="lead">32 rounds of accusations, trivia and at least one secret. All on one screen.</p><div class="row"><button class="go" data-do="begin" ${S.players.length<2?'disabled':''}>${going?'Keep playing':'Start the game'}</button>${going?'<button data-do="reset">Start over</button>':''}</div></div>
-<div class="card"><h2>Who's playing?</h2><div class="row">${S.all.map(p=>`<button data-player="${esc(p)}" aria-pressed="${S.players.includes(p)}">${esc(p)}</button>`).join('')}</div>
+  app.innerHTML=top()+`<section class="slide"><h2>${esc(q.q)}</h2>${mid}<p>${esc(q.d)}</p><div class="row">${btn}</div></section>`}
+function start(){const going=Object.keys(S.rec).length,web=typeof Peer!=='undefined';app.innerHTML=`<section class="start"><div><h1>How well do you know your family?</h1><p class="lead">32 rounds of accusations, trivia and at least one secret.</p><div class="row"><button class="go" data-do="begin" ${S.players.length<2?'disabled':''}>${going?'Keep playing':'Start the game'}</button>${going?'<button data-do="reset">Start over</button>':''}${document.fullscreenEnabled&&!document.fullscreenElement?'<button data-do="full">Full screen</button>':''}</div></div>
+<div class="card">${net.panel()}<h2>Who's playing?</h2><div class="row">${S.all.map(p=>`<button data-player="${esc(p)}" aria-pressed="${S.players.includes(p)}">${esc(p)}</button>`).join('')}</div>
 <form id="new" class="row" style="margin:12px 0 20px"><input id="name" placeholder="Add someone" maxlength="16" autocomplete="off" aria-label="Add someone" style="flex:1 1 150px;width:auto;border:2px solid #d9a9bb"><button>Add</button></form>
-<h2>How to play</h2><ol><li>Read the question out loud. Everyone picks in secret.</li><li>On three, hold up fingers for your answer number.</li><li>Tap in each person's answer, then reveal.</li></ol>${net.panel()}</div></section>`;
-  document.getElementById('new').onsubmit=e=>{e.preventDefault();const n=document.getElementById('name').value.trim();if(n&&!S.all.some(x=>x.toLowerCase()===n.toLowerCase())){S.all.push(n);S.players.push(n)}draw()}}
-function accused(){const n={};Q.forEach((q,i)=>{if(!q.who)return;const o=optsOf(i);S.players.forEach(p=>{const v=S.rec[i]?.shown?S.rec[i].picks[p]:undefined;if(v!==undefined&&o[v])o[v].split(/ and /).forEach(x=>n[x]=(n[x]||0)+1)})});const m=Math.max(0,...Object.values(n));return m?[Object.keys(n).filter(x=>n[x]===m),m]:null}
-function finish(){const r=ranked(),w=r.filter(x=>x[1]===r[0][1]).map(x=>x[0]),l=r.filter(x=>x[1]===r.at(-1)[1]).map(x=>x[0]),a=accused();
-  app.innerHTML=`<section class="slide"><p>${w.length>1?'The winners are':'And the winner is'}</p><h2>${esc(list(w))}!</h2>${a?`<p>Most accused tonight: <b>${esc(list(a[0]))}</b>, with ${a[1]} votes.</p>`:''}${l[0]!==w[0]?`<p>On dish duty: <b>${esc(list(l))}</b>.</p>`:''}</section>${board(true)}<br><div class="row"><button data-do="back">Back</button><button class="go" data-do="reset">Play again</button></div>`}
-function enter(i){stop();S.i=i;S.cur=0;const q=Q[i];if(q&&q.s&&!rec(i).shown){const nx=S.players.findIndex(x=>!isIn(rec(i),x));S.cur=nx<0?S.players.length:nx;left=q.s;run()}if(i===Q.length){tune();confetti()}draw();scrollTo(0,0)}
-app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+<h2>How to play</h2><ol>${(web?['Check the label on each question. It tells you to pick one, pick up to 2, type, vote or put things in order.','Answer before the timer hits zero.','No phone? Tap your name on the big screen, then your answer.']:['Read the question out loud. Everyone picks in secret.','On three, hold up fingers for your answer number.',"Tap in each person's answer, then reveal."]).map(x=>`<li>${x}</li>`).join('')}</ol></div></section>`;
+  document.getElementById('new').onsubmit=e=>{e.preventDefault();const n=document.getElementById('name').value.trim();if(n&&!S.all.some(x=>x.toLowerCase()===n.toLowerCase())){S.all.push(n);S.players.push(n)}draw()};
+  const f=document.getElementById('code');if(f)f.onsubmit=e=>{e.preventDefault();const v=document.getElementById('roomIn').value.trim().toUpperCase();if(/^[A-Z]{4}$/.test(v))location.href=location.href.split(/[?#]/)[0]+'?room='+v}}
+function accused(){const n={};Q.forEach((q,i)=>{if(!q.who||!S.rec[i]?.shown)return;const o=optsOf(i);S.players.forEach(p=>(S.rec[i].picks[p]||[]).forEach(v=>o[v].split(/ and /).forEach(x=>n[x]=(n[x]||0)+1)))});const m=Math.max(0,...Object.values(n));return m?[Object.keys(n).filter(x=>n[x]===m),m]:null}
+// The podium opens one step at a time: 3rd, 2nd, then 1st. Ties share a step, so a step can be empty and is skipped.
+function podium(n){clearTimeout(podT);S.pod=n;const has=k=>S.players.some(p=>place(p)===k);
+  if(n>=3){tune();confetti();return draw()}
+  if(n>0)[392,494].forEach((f,k)=>beep(f,.25,k*.12));draw();
+  let k=n+1;while(k<3&&!has(4-k))k++;const wait=k===3?3200:n===0?1600:2600;if(k===3)roll(wait/1000);podT=setTimeout(()=>podium(k),wait)}
+function finish(){const n=S.pod??3,r=ranked(),done=n>=3,l=r.filter(x=>x[1]===r.at(-1)[1]).map(x=>x[0]),a=accused(),at=k=>r.filter(x=>place(x[0])===k);
+  const step=k=>{const v=at(k),up=n>=4-k;return `<div class="p${k} ${up&&v.length?'up':''} ${n===4-k&&v.length?'new':''}">${v.length?up?`<h3>${esc(list(v.map(x=>x[0])))}</h3><small>${v[0][1]} points</small>`:'<h3>?</h3>':''}${v.length?`<i>${k}</i>`:''}</div>`};
+  app.innerHTML=`<section class="slide" style="padding:0"><h2 style="font-size:clamp(34px,5vw,64px)" role="status">${done?`${esc(list(at(1).map(x=>x[0])))} ${at(1).length>1?'win':'wins'}!`:'And the winner is…'}</h2><div class="pod">${step(2)}${step(1)}${step(3)}</div>${done?`${a?`<p>Most accused tonight: <b>${esc(list(a[0]))}</b>, with ${a[1]} votes.</p>`:''}${place(l[0])>1?`<p>On dish duty: <b>${esc(list(l))}</b>.</p>`:''}`:''}</section>${done?`${board(true)}<br><div class="row"><button data-do="back">Back</button><button class="go" data-do="reset">Play again</button></div>`:'<br><div class="row" style="justify-content:center"><button data-do="podium">Skip to the winner</button></div>'}`}
+// first=true is a new question: it shows the type and the question for a few seconds before the answers and the timer appear.
+function enter(i,first){stop();S.i=i;S.cur=0;scrollTo(0,0);if(i>=Q.length)return podium(0);const q=Q[i];
+  if(q&&q.s&&!rec(i).shown){S.cur=nextUp(i);left=secsOf(i);if(first&&!S.players.some(p=>isIn(i,p))){intro=true;beep(523,.15);introT=setTimeout(kick,4500)}else run()}draw()}
+function kick(){run();draw()}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,i=S.i;
   if(d.player){S.players=S.players.includes(d.player)?S.players.filter(x=>x!==d.player):S.all.filter(x=>x===d.player||S.players.includes(x));return draw()}
-  if(d.opt!==undefined){const n=+d.opt,r=rec(S.i);if(!r.shown)return pick(n);let k=[...keyOf(S.i)];if(Q[S.i].t==='quiz'&&(Q[S.i].a.length<2))k=[n];else k=k.includes(n)?k.filter(x=>x!==n):[...k,n];r.key=k;return draw()}
+  if(d.opt!==undefined){const n=+d.opt,r=rec(i),q=Q[i];if(!r.shown)return pick(n);if(q.t==='order')return;const k=[...keyOf(i)];r.key=q.t==='quiz'&&cap(q)===1?[n]:k.includes(n)?k.filter(x=>x!==n):[...k,n];return draw()}
   if(d.cur!==undefined){S.cur=+d.cur;return draw()}
-  if(d.star){rec(S.i).star=d.star;return draw()}
-  if(d.dare){rec(S.i).dare=d.dare;d.dare==='yes'?tune():beep(180,.6);return draw()}
+  if(d.star){rec(i).star=d.star;return draw()}
+  if(d.dare){rec(i).dare=d.dare;d.dare==='yes'?tune():beep(180,.6);return draw()}
   if(d.adj){S.adj[d.p]=(S.adj[d.p]||0)+ +d.adj;return S.scores?scores():draw()}
-  switch(d.do){case'begin':return enter(Math.max(0,S.resume||0));
-  case'next':S.resume=S.i+1;return enter(S.i+1);
-  case'back':{if(S.i<=0){S.resume=0;return enter(-1)}const r=S.rec[S.i];if(r&&r.shown){r.shown=false;delete r.key;return enter(S.i)}return enter(S.i-1)}
-  case'show':stop();merge(rec(S.i));rec(S.i).shown=true;S.players.some(p=>gain(S.i,p))?tune():beep(180,.6);return draw();
-  case'clock':if(tick)stop();else{if(left<=0)left=Q[S.i].s;run();b.textContent=left;b.classList.remove('low')}return;
+  switch(d.do){case'begin':return enter(Math.max(0,S.resume||0),true);
+  case'next':S.resume=i+1;return enter(i+1,true);
+  case'kick':return kick();
+  case'home':S.resume=i;return enter(-1);
+  case'back':{const r=S.rec[i];if(r&&r.shown){r.shown=false;delete r.key;return enter(i)}if(r&&r.dare){delete r.dare;return draw()}if(r&&r.step){r.step=0;return enter(i)}if(i<=0){S.resume=0;return enter(-1)}return enter(i-1)}
+  case'show':return reveal();
+  case'clock':if(tick)stop();else{if(left<=0)left=secsOf(i);run();b.classList.remove('low')}return draw();
+  case'fast':S.fast=!S.fast;return draw();
+  case'boss':{const a=[...S.players,null];S.boss=a[(a.indexOf(S.players.includes(S.boss)?S.boss:null)+1)%a.length];return draw()}
+  case'full':return void document.documentElement.requestFullscreen().then(()=>b.remove(),()=>{});
+  case'music':S.mute=!S.mute;if(tick)S.mute?hush():play();b.textContent='Music: '+(S.mute?'off':'on');b.setAttribute('aria-pressed',!S.mute);return save();
+  case'podium':stop();return podium(3);
   case'scores':stop();return scores();
-  case'close':S.scores=false;if(Q[S.i]?.s&&!rec(S.i).shown&&left>0)run();return draw();
-  case'reset':{stop();const a=S.all,p=S.players,c=S.code;S=fresh();S.all=a;S.players=p;if(c)S.code=c;return enter(-1)}}});
+  case'close':S.scores=false;if(Q[i]?.s&&!rec(i).shown&&left>0&&!allIn(i))run();return draw();
+  case'reset':{stop();const o=S;S=fresh();for(const k of KEEP)if(o[k]!==undefined)S[k]=o[k];return enter(-1)}}});
+const KEEP=['all','players','code','fast','mute','boss'];
 function scores(){S.scores=true;save();net.send();app.innerHTML=`<div class="row top"><h2 style="font-size:40px">Scores</h2><button class="go" data-do="close">Back to the game</button></div><p>Use + and − to settle arguments.</p>${board(true)}`}
-const boot=d=>{try{const s=d&&d.S||JSON.parse(localStorage.getItem(KEY));if(s&&s.players&&s.i!==undefined)S={...fresh(),...s,scores:false}}catch(e){}if(S.i>=0){S.resume=S.i;const q=Q[S.i];if(q&&q.s)left=q.s}draw()};
+// A game saved by an older version of this page keeps its players and room code, but starts from the first question.
+const boot=d=>{try{const s=d&&d.S||JSON.parse(localStorage.getItem(KEY));if(s&&s.players){if(s.v===VER)S={...fresh(),...s,scores:false};else for(const k of KEEP)if(s[k]!==undefined)S[k]=s[k]}}catch(e){}
+  if(S.i>=0){S.resume=S.i;if(Q[S.i]&&Q[S.i].s){left=secsOf(S.i);S.cur=nextUp(S.i)}}if(S.i>=Q.length)S.pod=3;draw()};
 const room=typeof Peer!=='undefined'&&/^[A-Z]{4}$/.exec(new URLSearchParams(location.search).get('room')||'');
 if(room)phone(room[0]);else{
 const hot=window.claude&&window.claude.hot;
